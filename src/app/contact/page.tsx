@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
@@ -30,199 +31,173 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
-        setResponseMsg(data.message || "Thank you! Our estate team will be in touch shortly.");
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "Order Inquiry",
-          message: "",
-        });
+        setResponseMsg(data.message || "Thank you! Our Karnataka estate team will respond shortly.");
+        setFormData({ name: "", email: "", phone: "", subject: "Order Inquiry", message: "" });
       } else {
         setStatus("error");
-        setResponseMsg(data.message || "Could not send message. Please try again.");
+        setResponseMsg(data.message || "Could not send message.");
       }
     } catch {
       setStatus("error");
-      setResponseMsg("Network error. Please try again later.");
+      setResponseMsg("Network error. Please try again.");
     }
   };
 
+  const inputCls =
+    "w-full h-11 rounded-lg bg-[#1E120B] border border-[#4A3022] px-3.5 text-sm text-[#F2E8D7] placeholder:text-[#C7B2A1]/45 focus:outline-none focus:border-[#C28B5E]";
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#140D09] text-cream">
+    <div className="min-h-screen flex flex-col bg-[#1E120B] text-[#F2E8D7]">
       <AnnouncementBar />
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 w-full">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
-          <span className="font-script text-copper-light text-2xl sm:text-3xl tracking-wide select-none">
+      <main className="flex-1 kavero-page-enter kavero-container py-12 sm:py-16">
+        <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-14">
+          <span className="font-script text-[#C28B5E] text-3xl block leading-none select-none">
             Get In Touch
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-cream-light font-normal tracking-tight">
+          <h1 className="font-display font-medium text-4xl sm:text-5xl text-[#F2E8D7]">
             Contact KAVERO Estate Office
           </h1>
-          <p className="text-xs sm:text-sm text-cream-secondary/90 font-light leading-relaxed">
-            Have questions about our single-estate roasts, brewing ratios, corporate gift hampers, or your delivery?
-            Our Karnataka customer team is here to help.
+          <p className="text-sm text-[#C7B2A1] font-light">
+            Questions about our roasts, brewing ratios, bulk gifting, or your order? Our team in
+            Karnataka is here to help.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left: Contact Info & Hours */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#1F120B] border border-[#3E2619] rounded-2xl p-6 sm:p-8 space-y-6 shadow-luxury">
-              <h2 className="font-serif text-xl text-cream-light font-medium pb-3 border-b border-[#3E2619]">
+            <div className="rounded-2xl bg-[#24160E] border border-[#4A3022] p-6 sm:p-7 space-y-5">
+              <h2 className="font-display text-2xl text-[#F2E8D7] pb-3 border-b border-[#4A3022]">
                 Estate Concierge
               </h2>
-
               <div className="space-y-4 text-xs">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-copper/15 border border-copper/40 flex items-center justify-center text-copper-light shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
+                  <Phone className="w-4 h-4 text-[#C28B5E] mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-cream-secondary/70 block">Direct Telephone</span>
-                    <a href={`tel:${BRAND.contact.phone}`} className="font-mono text-sm text-cream-light hover:text-copper-light font-semibold">
+                    <span className="text-[#C7B2A1] block">Telephone</span>
+                    <a href={`tel:${BRAND.contact.phone}`} className="text-sm text-[#F2E8D7] hover:text-[#C28B5E]">
                       {BRAND.contact.phone}
                     </a>
                   </div>
                 </div>
-
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-copper/15 border border-copper/40 flex items-center justify-center text-copper-light shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
+                  <Mail className="w-4 h-4 text-[#C28B5E] mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-cream-secondary/70 block">Electronic Mail</span>
-                    <a href={`mailto:${BRAND.contact.email}`} className="text-sm text-cream-light hover:text-copper-light font-medium">
+                    <span className="text-[#C7B2A1] block">Email</span>
+                    <a href={`mailto:${BRAND.contact.email}`} className="text-sm text-[#F2E8D7] hover:text-[#C28B5E]">
                       {BRAND.contact.email}
                     </a>
                   </div>
                 </div>
-
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-copper/15 border border-copper/40 flex items-center justify-center text-copper-light shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
+                  <MapPin className="w-4 h-4 text-[#C28B5E] mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-cream-secondary/70 block">Registered Estate Roastery</span>
-                    <p className="text-cream-light leading-relaxed font-light mt-0.5">
+                    <span className="text-[#C7B2A1] block">Roastery Office</span>
+                    <p className="text-[#F2E8D7] font-light leading-relaxed mt-0.5">
                       {BRAND.contact.address}
                     </p>
                   </div>
                 </div>
-
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-copper/15 border border-copper/40 flex items-center justify-center text-copper-light shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
+                  <Clock className="w-4 h-4 text-[#C28B5E] mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-cream-secondary/70 block">Customer Care Hours</span>
-                    <p className="text-cream-light font-light mt-0.5">
-                      {BRAND.contact.hours}
-                    </p>
+                    <span className="text-[#C7B2A1] block">Hours</span>
+                    <p className="text-[#F2E8D7] font-light mt-0.5">{BRAND.contact.hours}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Quick Link Card */}
-            <div className="p-6 rounded-2xl bg-[#24160E] border border-[#3E2619] text-xs text-cream-secondary space-y-2">
-              <span className="font-serif font-semibold text-cream-light block">Need Immediate Answers?</span>
+            <div className="rounded-2xl bg-[#2A1A12] border border-[#4A3022] p-6 text-xs text-[#C7B2A1] space-y-2">
+              <p className="font-display text-xl text-[#F2E8D7]">Need Quick Answers?</p>
               <p className="font-light leading-relaxed">
-                Check our Frequently Asked Questions for fast answers regarding decoction brewing, storage, and dispatch policies.
+                Visit our FAQ for brewing guidance, freshness details, and shipping timelines.
               </p>
-              <div className="pt-2">
-                <a href="/faq" className="text-copper-light hover:underline font-medium">
-                  Read KAVERO FAQs →
-                </a>
-              </div>
+              <Link href="/faq" className="inline-block text-[#C28B5E] hover:underline pt-1">
+                Read KAVERO FAQs →
+              </Link>
             </div>
           </div>
 
-          {/* Right: Message Form */}
-          <div className="lg:col-span-7 bg-[#1F120B] border border-[#3E2619] rounded-2xl p-6 sm:p-8 shadow-luxury">
-            <h2 className="font-serif text-xl text-cream-light font-medium mb-6 pb-2 border-b border-[#3E2619]">
+          <div className="lg:col-span-7 rounded-2xl bg-[#24160E] border border-[#4A3022] p-6 sm:p-8">
+            <h2 className="font-display text-2xl text-[#F2E8D7] pb-3 mb-6 border-b border-[#4A3022]">
               Send Us a Message
             </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-cream-secondary/80 font-medium">Your Name *</label>
+                <div>
+                  <label className="block text-xs text-[#E6D9C3] mb-1.5">Your Name *</label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Anita Menon"
-                    className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light focus:outline-none focus:border-copper"
+                    placeholder="Anita Menon"
+                    className={inputCls}
                   />
                 </div>
-
-                <div className="space-y-1">
-                  <label className="text-cream-secondary/80 font-medium">Email Address *</label>
+                <div>
+                  <label className="block text-xs text-[#E6D9C3] mb-1.5">Email Address *</label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="anita@example.com"
-                    className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light focus:outline-none focus:border-copper"
+                    className={inputCls}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-cream-secondary/80 font-medium">Phone (Optional)</label>
+                <div>
+                  <label className="block text-xs text-[#E6D9C3] mb-1.5">Phone (Optional)</label>
                   <input
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 9876543210"
-                    className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light font-mono focus:outline-none focus:border-copper"
+                    placeholder="+91 98765 43210"
+                    className={inputCls}
                   />
                 </div>
-
-                <div className="space-y-1">
-                  <label className="text-cream-secondary/80 font-medium">Subject *</label>
+                <div>
+                  <label className="block text-xs text-[#E6D9C3] mb-1.5">Subject</label>
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light focus:outline-none focus:border-copper cursor-pointer"
+                    className={`${inputCls} cursor-pointer`}
                   >
-                    <option value="Order Inquiry">Order & Delivery Status</option>
-                    <option value="Brewing Question">Brewing Technique & Ratio Advice</option>
-                    <option value="Corporate Gifting">Corporate Gifting & Bulk Orders</option>
-                    <option value="Estate Feedback">Roast Feedback / General Inquiry</option>
+                    <option value="Order Inquiry">Order &amp; Delivery Status</option>
+                    <option value="Brewing Question">Brewing Guidance</option>
+                    <option value="Corporate Gifting">Corporate Gifting &amp; Bulk</option>
+                    <option value="Estate Feedback">General Inquiry</option>
                   </select>
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-cream-secondary/80 font-medium">Message *</label>
+              <div>
+                <label className="block text-xs text-[#E6D9C3] mb-1.5">Message *</label>
                 <textarea
                   required
-                  rows={5}
+                  rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="How can our Karnataka team assist your coffee journey?"
-                  className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light focus:outline-none focus:border-copper leading-relaxed"
+                  placeholder="How can we assist you?"
+                  className="w-full rounded-lg bg-[#1E120B] border border-[#4A3022] p-3.5 text-sm text-[#F2E8D7] placeholder:text-[#C7B2A1]/45 focus:outline-none focus:border-[#C28B5E]"
                 />
               </div>
 
               {responseMsg && (
                 <div
-                  className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
+                  className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
                     status === "success"
-                      ? "bg-forest/20 text-forest-light border border-forest-light/40"
-                      : "bg-roasted-red/20 text-cream-light border border-roasted-red/40"
+                      ? "bg-[#294736]/25 border-[#3E6B51] text-[#78B38F]"
+                      : "bg-[#9E463B]/20 border-[#9E463B] text-[#F2E8D7]"
                   }`}
                 >
                   {status === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
@@ -233,7 +208,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="bg-copper hover:bg-copper-hover active:scale-[0.99] text-[#FFF7EA] text-sm font-semibold px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-copper disabled:opacity-50 cursor-pointer"
+                className="h-11 px-6 rounded-lg bg-[#A96C40] hover:bg-[#BA7D50] text-[#FAF4E8] text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center gap-2 shadow-copper cursor-pointer disabled:opacity-60"
               >
                 {status === "loading" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

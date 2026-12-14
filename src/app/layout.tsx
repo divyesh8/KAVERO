@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { playfair, inter, alexBrush } from "./fonts";
+import { cormorant, playfair, alexBrush, dmSans } from "./fonts";
 import "./globals.css";
 import "@/styles/kavero-motion.css";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { HardRefreshPreloader } from "@/components/kavero-motion/HardRefreshPreloader";
+import { WishlistDrawer } from "@/components/wishlist/WishlistDrawer";
+import { KaveroIntro } from "@/components/kavero-motion/KaveroIntro";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kaverocoffee.com"),
+  metadataBase: new URL("https://kavero-orcin.vercel.app"),
   title: {
     default: "KAVERO Coffee — Authentic South Indian Filter Coffee",
     template: "%s | KAVERO Coffee",
   },
   description:
-    "Authentic South Indian filter coffee, estate-grown in the misty hills of Karnataka. Single-estate sourced beans, farmer-owned, crafted with heritage and care.",
+    "Authentic South Indian filter coffee, estate-grown in the misty hills of Karnataka. Single-estate sourced from Chikmagalur and Coorg, slow drum-roasted in small batches.",
   keywords: [
-    "Kavero Coffee",
+    "KAVERO Coffee",
     "South Indian Filter Coffee",
     "Karnataka Coffee",
     "Chikmagalur Coffee",
@@ -32,20 +34,20 @@ export const metadata: Metadata = {
     siteName: "KAVERO Coffee",
     title: "KAVERO Coffee — From Our Estate. To Your Everyday.",
     description:
-      "Authentic South Indian filter coffee rooted in Karnataka's coffee-growing heritage. Estate-grown, farmer-owned, slow roasted.",
+      "Authentic South Indian filter coffee rooted in Karnataka's coffee-growing heritage. Estate-grown, farmer-owned, slow drum-roasted.",
     images: [
       {
-        url: "/images/about-kavero-estate.png",
+        url: "/images/hero-coffee-tumbler.png",
         width: 1200,
-        height: 630,
-        alt: "KAVERO Coffee Estate Packaging and Karnataka Highlands",
+        height: 700,
+        alt: "KAVERO Authentic South Indian Filter Coffee in Traditional Brass Tumbler",
       },
     ],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#140D09",
+  themeColor: "#1E120B",
   width: "device-width",
   initialScale: 1,
 };
@@ -58,13 +60,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} ${alexBrush.variable} scroll-smooth`}
+      className={`${cormorant.variable} ${playfair.variable} ${alexBrush.variable} ${dmSans.variable}`}
     >
-      <body className="min-h-screen bg-[#140D09] text-cream font-sans antialiased selection:bg-copper selection:text-white">
+      <body className="min-h-screen bg-[#1E120B] text-[#F2E8D7] font-sans antialiased selection:bg-[#A96C40] selection:text-[#FAF4E8]">
         <CartProvider>
-          <HardRefreshPreloader />
-          <CartDrawer />
-          {children}
+          <WishlistProvider>
+            <KaveroIntro />
+            <CartDrawer />
+            <WishlistDrawer />
+            {children}
+          </WishlistProvider>
         </CartProvider>
       </body>
     </html>

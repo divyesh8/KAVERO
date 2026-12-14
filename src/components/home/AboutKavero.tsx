@@ -1,104 +1,99 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
-import { SectionReveal } from "@/components/kavero-motion/SectionReveal";
-import { BrandButton } from "@/components/kavero-motion/BrandButton";
 import { BRAND } from "@/lib/brand";
+import { ScrollReveal } from "@/components/kavero-motion/ScrollReveal";
 
+/**
+ * About KAVERO — More Than Just Coffee.
+ * Deliberate Warm Cream (#F2E8D7) editorial contrast band alternating against the
+ * Deep Coffee Brown canvas to create rich visual rhythm while preserving 100% KAVERO identity.
+ */
 export function AboutKavero() {
   return (
-    <SectionReveal>
-      <section id="about" className="relative w-full bg-[#1F120B] py-14 sm:py-20 overflow-hidden">
-        {/* Subtle Ambient Radial Highlight */}
-        <div className="absolute top-1/2 left-0 w-80 h-80 bg-copper/8 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Authentic Coffee Branch Foliage framing the top right */}
-          <div className="absolute -top-8 right-2 sm:right-6 md:right-10 w-32 sm:w-44 md:w-52 h-52 sm:h-64 pointer-events-none z-10 select-none opacity-85">
-            <Image
-              src="/images/about-foliage-exact.png"
-              alt=""
-              fill
-              sizes="(max-width: 768px) 140px, 208px"
-              draggable={false}
-              className="object-contain object-top-right filter drop-shadow-[0_6px_20px_rgba(0,0,0,0.7)] kavero-nondraggable-image"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Product Pouch & Estate Scene Card */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-[520px] aspect-[444/280] rounded-2xl overflow-hidden shadow-luxury border border-[#482E1F] bg-[#2A1A12] group select-none">
+    <section
+      id="about"
+      aria-labelledby="about-kavero-heading"
+      className="w-full bg-[#F2E8D7] text-[#1E120B] border-y border-[#4A3022]/25 kavero-section"
+    >
+      <div className="kavero-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Authentic Estate Packaging Photograph */}
+          <div className="lg:col-span-6">
+            <ScrollReveal variant="photo" className="w-full">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#4A3022]/25 bg-[#2A1A12] shadow-warm select-none">
                 <Image
                   src="/images/about-kavero-estate.png"
-                  alt="KAVERO filter coffee packaging on rustic wood with coffee cherries and Karnataka misty hills"
+                  alt="KAVERO South Indian filter coffee pouch surrounded by roasted beans, ripe cherries, and misty Karnataka hills"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 520px"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                   draggable={false}
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.02] kavero-nondraggable-image"
+                  className="object-cover object-center transition-transform duration-700 ease-editorial hover:scale-[1.03] kavero-nondraggable-image"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#140D09]/50 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-4 text-[11px] uppercase tracking-widest text-copper-light font-medium bg-[#140D09]/80 px-2.5 py-1 rounded border border-[#3E2619]">
-                  Chikmagalur Highlands Lot #04
+                <span className="absolute bottom-4 left-4 bg-[#1E120B]/90 text-[#F2E8D7] text-[10.5px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-md border border-[#4A3022]">
+                  Chikmagalur Highlands · Lot #04
                 </span>
               </div>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            {/* Right Column: Editorial Copy & Core Values */}
-            <div className="lg:col-span-6 flex flex-col items-start space-y-4 sm:space-y-5">
-              <span className="font-script text-copper-light text-3xl sm:text-4xl tracking-wide select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+          {/* Right Column: Editorial Story & Heritage Values */}
+          <div className="lg:col-span-6 space-y-6">
+            <ScrollReveal delayMs={70}>
+              <span className="font-script text-[#A96C40] text-3xl sm:text-4xl block leading-none select-none">
                 About KAVERO
               </span>
 
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] text-cream-light font-normal leading-[1.12] tracking-tight">
-                More Than <br />
-                Just{" "}
-                <span className="text-[#C48251] font-serif">
-                  Coffee.
-                </span>
+              <h2
+                id="about-kavero-heading"
+                className="font-display font-medium text-4xl sm:text-5xl text-[#1E120B] leading-[1.05] tracking-[-0.015em] mt-2"
+              >
+                More Than Just{" "}
+                <em className="italic font-normal text-[#A96C40]">Coffee.</em>
               </h2>
 
-              <p className="text-sm sm:text-base text-cream-secondary/90 font-light leading-relaxed max-w-lg">
-                At KAVERO, coffee is a sacred journey from our Karnataka estates to your morning cup.
-                Rooted in deep volcanic soil and shaded beneath native rainforest canopies, our beans are
-                nurtured by third-generation grower families who treat harvesting as an art form.
+              <p className="mt-4 text-sm sm:text-[15px] text-[#3E271C] font-normal leading-[1.8] max-w-xl">
+                At KAVERO, coffee is a sacred journey from our Karnataka estates to your morning
+                cup. Rooted in deep volcanic soil and shaded beneath native rainforest canopies, our
+                beans are nurtured by third-generation grower families who treat harvesting as an
+                art form.
               </p>
 
-              {/* 4 Brand Values List */}
-              <ul className="space-y-2.5 pt-1 text-xs sm:text-sm text-cream-light/95 w-full">
+              <ul className="mt-6 space-y-3 text-xs sm:text-sm text-[#1E120B]">
                 {BRAND.aboutValues.map((value) => (
                   <li key={value} className="flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full border border-copper/80 flex items-center justify-center text-copper-light shrink-0 bg-copper/10">
+                    <span className="w-5 h-5 rounded-full bg-[#294736] text-[#F2E8D7] flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </span>
-                    <span className="font-medium text-cream-light">{value}</span>
+                    <span className="font-medium">{value}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <BrandButton
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
                   href="/our-story"
-                  variant="primary"
-                  className="text-sm font-semibold px-6 py-3 rounded-xl shadow-copper flex items-center gap-2"
+                  className="inline-flex items-center gap-2 bg-[#1E120B] hover:bg-[#A96C40] text-[#FAF4E8] text-xs font-semibold uppercase tracking-[0.12em] px-6 py-3.5 rounded-lg transition-colors duration-200"
                 >
                   <span>Learn Our Story</span>
-                  <ArrowRight className="w-4 h-4 ml-0.5" />
-                </BrandButton>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
 
                 <Link
                   href="/our-estates"
-                  className="text-sm text-copper-light hover:text-cream-light underline underline-offset-4 transition-colors"
+                  className="kavero-link inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E120B] hover:text-[#A96C40] transition-colors"
                 >
-                  Explore Karnataka Origins →
+                  <span>Explore Karnataka Origins</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
-      </section>
-    </SectionReveal>
+      </div>
+    </section>
   );
 }

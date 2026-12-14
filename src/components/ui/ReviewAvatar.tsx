@@ -6,35 +6,23 @@ interface ReviewAvatarProps {
   size?: "sm" | "md" | "lg";
 }
 
-/**
- * Premium typographic customer avatar for KAVERO reviews.
- * Uses Playfair Display serif typography, warm espresso background tones,
- * and refined copper outlines, providing a luxurious brand-consistent aesthetic
- * without requiring external image requests.
- */
 export function ReviewAvatar({ name, className = "", size = "md" }: ReviewAvatarProps) {
   const trimmed = (name || "").trim();
   const initial = trimmed ? trimmed.charAt(0).toUpperCase() : "K";
 
   const sizeClass = {
-    sm: "w-9 h-9 text-lg",
-    md: "",
+    sm: "w-9 h-9 text-base",
+    md: "w-11 h-11 text-xl",
     lg: "w-14 h-14 text-2xl",
   }[size];
 
   return (
     <div
       role="img"
-      aria-label={`Customer review avatar for ${trimmed || "Customer"}`}
-      className={`kavero-review-avatar relative ${sizeClass} ${className}`}
+      aria-label={`Avatar for ${trimmed || "Customer"}`}
+      className={`rounded-full border border-[#A96C40]/70 bg-[#1E120B] text-[#C28B5E] font-display font-medium flex items-center justify-center shrink-0 select-none ${sizeClass} ${className}`}
     >
-      {/* Subtle inner circular highlight */}
-      <div className="absolute inset-[1px] rounded-full border border-white/5 pointer-events-none" />
-
-      {/* Dynamic uppercase initial */}
-      <span className="relative z-10 leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] transform translate-y-[-0.5px]">
-        {initial}
-      </span>
+      <span className="leading-none">{initial}</span>
     </div>
   );
 }

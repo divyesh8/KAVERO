@@ -197,7 +197,13 @@ export function createOrderServerSide(payload: {
       sku: product.id,
     };
 
-    const qty = Math.max(1, item.quantity || 1);
+    const qty = Math.min(50, Math.max(1, Math.floor(Number(item.quantity) || 1)));
+    const availableStock = db.inventory[product.id];
+    if (availableStock !== undefined && availableStock < qty) {
+      throw new Error(
+        `Insufficient stock for ${product.name}. Only ${availableStock} unit(s) available.`
+      );
+    }
     const itemSubtotal = variant.price * qty;
     calculatedSubtotal += itemSubtotal;
 

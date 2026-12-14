@@ -1,166 +1,127 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Play, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HeroIntro } from "@/components/kavero-motion/HeroIntro";
 import { BrandButton } from "@/components/kavero-motion/BrandButton";
-import { CoffeeSteam } from "@/components/kavero-motion/CoffeeSteam";
 import { FloatingLeaves } from "@/components/kavero-motion/FloatingLeaves";
 
+/**
+ * Rebuilt Dark Espresso Hero Section.
+ * - Strictly balanced 12-column CSS grid inside 1360px container
+ * - Left text vertically centered against the authentic KAVERO brass tumbler photograph
+ * - Preserves original brass tumbler, creamy froth, natural photographic steam (no duplicated artificial steam),
+ *   roasted coffee beans, Karnataka foliage & ripe cherries
+ */
 export function Hero() {
-  const artworkRef = useRef<HTMLDivElement>(null);
-  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
-
-  // Subtle pointer parallax for desktop (4-10px max, smooth return)
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !artworkRef.current) return;
-    const rect = artworkRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const deltaX = (e.clientX - centerX) / (rect.width / 2);
-    const deltaY = (e.clientY - centerY) / (rect.height / 2);
-
-    // Limit to 8px max movement
-    setPointerOffset({
-      x: Math.max(-8, Math.min(8, deltaX * 8)),
-      y: Math.max(-8, Math.min(8, deltaY * 8)),
-    });
-  };
-
-  const handlePointerLeave = () => {
-    setPointerOffset({ x: 0, y: 0 });
-  };
-
   return (
-    <section className="relative w-full min-h-[520px] lg:min-h-[600px] bg-[#1A1009] overflow-hidden flex items-center pt-6 pb-12 lg:py-16">
-      {/* Background Ambient Warm Roasted Coffee Glows */}
-      <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-copper/12 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#3D2214]/30 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute -top-20 left-1/3 w-80 h-80 bg-forest/10 rounded-full blur-[90px] pointer-events-none" />
+    <section
+      aria-label="KAVERO Authentic South Indian Filter Coffee"
+      className="relative w-full bg-[#1E120B] text-[#F2E8D7] overflow-hidden border-b border-[#4A3022]/45"
+    >
+      {/* Subtle Environmental Glows (Restrained, Warm Earthy) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full bg-[#A96C40]/[0.07] blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-0 w-[420px] h-[420px] rounded-full bg-[#294736]/[0.12] blur-[110px]"
+      />
 
-      {/* Floating Botanical Coffee Foliage Sway */}
-      <FloatingLeaves variant="hero" />
+      {/* Restrained GSAP-swaying Karnataka Coffee Foliage (top-right edge only) */}
+      <FloatingLeaves variant="about" className="opacity-55 hidden xl:block" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Hero Editorial Headline & CTAs */}
+      <div className="kavero-container relative z-20 py-12 sm:py-16 lg:py-20 xl:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
+          {/* LEFT COLUMN: Vertically Centered Editorial Copy & Clear Purchase CTAs */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             <HeroIntro
-              className="flex flex-col items-start gap-4 sm:gap-5"
+              className="flex flex-col items-start gap-5 sm:gap-6"
               eyebrow={
-                <div className="flex items-center gap-2">
-                  <span className="font-script text-copper-light text-2xl sm:text-3xl lg:text-4xl tracking-wide select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#294736] ring-2 ring-[#3E6B51]/40" />
+                  <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#C28B5E]">
                     Estate-Grown Filter Coffee
-                  </span>
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] uppercase font-mono tracking-widest text-copper/80 border border-copper/30 px-2 py-0.5 rounded-full bg-copper/10">
-                    <Sparkles className="w-2.5 h-2.5 text-copper-light" />
-                    Karnataka Heritage
                   </span>
                 </div>
               }
               title={
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] text-cream-light font-normal leading-[1.08] tracking-tight">
-                  Your Morning <br />
+                <h1 className="font-display font-medium text-[46px] sm:text-[58px] lg:text-[62px] xl:text-[72px] text-[#F2E8D7] leading-[1.03] tracking-[-0.015em]">
+                  Your Morning
+                  <br />
                   Has an{" "}
-                  <em className="italic text-[#C48251] font-serif font-normal">
-                    Origin.
-                  </em>
+                  <em className="italic font-normal text-[#C28B5E]">Origin.</em>
                 </h1>
               }
               description={
-                <p className="text-sm sm:text-base text-cream-secondary/90 font-light leading-relaxed max-w-lg">
-                  Authentic South Indian filter coffee, harvested beneath shade canopies in the hills of Karnataka.
-                  Slow drum-roasted to yield thick golden decoctions, rich aroma, and a heritage in every cup.
+                <p className="text-sm sm:text-[15.5px] text-[#C7B2A1] font-light leading-[1.75] max-w-[520px]">
+                  Authentic South Indian filter coffee, harvested beneath shade canopies in the
+                  hills of Karnataka. Slow drum-roasted for rich aroma, balanced flavour and a
+                  heritage in every cup.
                 </p>
               }
               actions={
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2 w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-3.5 pt-2 w-full sm:w-auto">
                   <BrandButton
                     href="/shop"
                     variant="primary"
-                    className="text-sm font-semibold px-6 py-3 rounded-xl shadow-copper flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto shadow-copper"
                   >
                     <span>Shop Coffees</span>
-                    <ArrowRight className="w-4 h-4 ml-0.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </BrandButton>
 
                   <BrandButton
                     href="/our-story"
                     variant="outline"
-                    className="text-sm font-medium px-5 py-3 rounded-xl border-[#4A3022] text-cream-light hover:border-copper/70 hover:bg-copper/10 flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto"
                   >
-                    <span>Our Story</span>
-                    <span className="w-4 h-4 rounded-full border border-current flex items-center justify-center text-[8px] shrink-0">
-                      <Play className="w-2 h-2 fill-current ml-0.5" />
-                    </span>
+                    <span>Discover Our Story</span>
                   </BrandButton>
-
-                  <Link
-                    href="/coffee-finder"
-                    className="text-xs sm:text-sm text-copper-light hover:text-cream-light underline underline-offset-4 flex items-center justify-center gap-1 px-2 py-2 transition-colors"
-                  >
-                    Find Your Coffee Match →
-                  </Link>
                 </div>
               }
             />
 
-            {/* Micro Trust Indicators below CTAs */}
-            <div className="mt-8 pt-5 border-t border-[#3D271B]/50 flex flex-wrap items-center gap-4 text-xs text-cream-secondary/80 font-light">
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-forest-light shrink-0" />
-                <span>Single-Estate Harvest</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-copper-light font-medium">80:20 & 100% Pure Blends</span>
-              </div>
-              <span>•</span>
-              <div>
-                <span>Direct Farmer Trade</span>
-              </div>
+            {/* Balanced Heritage Micro-Indicators */}
+            <div className="mt-8 pt-6 border-t border-[#4A3022]/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#C7B2A1]">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C28B5E]" />
+                Chikmagalur &amp; Coorg Single-Estate
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#3E6B51]" />
+                80:20, 70:30 &amp; 100% Pure Blends
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C28B5E]" />
+                Roasted Weekly in Small Batches
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Hero Brass Coffee Tumbler Artwork & Calibrated Steam */}
-          <div
-            ref={artworkRef}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-            className="lg:col-span-6 flex justify-center lg:justify-end relative"
-          >
-            <div
-              className="relative w-full max-w-[560px] aspect-[527/310] flex items-center justify-center transition-transform duration-300 ease-out"
-              style={{
-                transform: `translate3d(${pointerOffset.x}px, ${pointerOffset.y}px, 0)`,
-              }}
-            >
-              {/* Photorealistic Animated Coffee Steam Layer mounted right above brass tumbler */}
-              <CoffeeSteam className="-top-14 sm:-top-20 left-[48%] -translate-x-1/2 w-44 sm:w-56 h-40 sm:h-48" />
-
-              {/* Master Brass Tumbler Artwork with Natural Coffee Froth */}
-              <div className="relative w-full h-full flex items-center justify-center select-none">
-                <Image
-                  src="/images/hero-coffee-tumbler.png"
-                  alt="Traditional South Indian brass filter coffee tumbler in dabarah with thick frothy decoction"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
-                  draggable={false}
-                  onDragStart={(e) => e.preventDefault()}
-                  onContextMenu={(e) => e.preventDefault()}
-                  className="object-contain filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)] kavero-nondraggable-image"
-                />
-              </div>
-
-              {/* Subtle Warm Highlight Accent */}
+          {/* RIGHT COLUMN: Dominant Authentic KAVERO Brass Tumbler & Dabarah Photography */}
+          <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
+            <div className="relative w-full max-w-[640px] aspect-[527/310] rounded-2xl overflow-hidden border border-[#4A3022]/60 bg-[#150C07] shadow-luxury select-none">
+              <Image
+                src="/images/hero-coffee-tumbler.png"
+                alt="Traditional KAVERO South Indian brass filter coffee tumbler and dabarah with creamy froth, rising steam, roasted beans, and Karnataka coffee cherries"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 640px"
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+                className="object-cover object-center kavero-nondraggable-image"
+              />
+              {/* Soft edge integration into deep espresso canvas */}
               <div
-                className="absolute inset-0 pointer-events-none rounded-full bg-radial from-copper/10 via-transparent to-transparent opacity-60 mix-blend-screen transition-transform duration-300"
-                style={{
-                  transform: `translate3d(${-pointerOffset.x * 0.5}px, ${-pointerOffset.y * 0.5}px, 0)`,
-                }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1E120B]/45 via-transparent to-[#1E120B]/20"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#C28B5E]/15 rounded-2xl"
               />
             </div>
           </div>

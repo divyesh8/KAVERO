@@ -11,10 +11,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const products = getAllProducts();
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
+  return getAllProducts().map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -26,10 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.name} — ${product.weight} | KAVERO Coffee`,
+    title: `${product.name} — ${product.weight}`,
     description: product.description,
     openGraph: {
-      title: `${product.name} — Authentic Karnataka Coffee`,
+      title: `${product.name} | KAVERO Coffee`,
       description: product.description,
       images: [{ url: product.image, alt: product.alt }],
     },
@@ -46,7 +43,6 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const relatedProducts = getRelatedProducts(product.id, 3);
 
-  // Schema.org Structured Data
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -65,22 +61,18 @@ export default async function ProductDetailPage({ params }: Props) {
       availability: product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-      seller: {
-        "@type": "Organization",
-        name: "KAVERO Coffee",
-      },
     },
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#140D09] text-cream">
+    <div className="min-h-screen flex flex-col bg-[#1E120B] text-[#F2E8D7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <AnnouncementBar />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 kavero-page-enter">
         <ProductDetailClient product={product} relatedProducts={relatedProducts} />
       </main>
       <Footer />

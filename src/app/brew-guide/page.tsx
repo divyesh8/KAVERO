@@ -4,11 +4,12 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { POPULAR_PRODUCTS } from "@/data/products";
 
 export const metadata = {
-  title: "The South Indian Filter Coffee Ritual & Brew Guide",
+  title: "South Indian Filter Coffee Brew Guide",
   description:
-    "Master the century-old South Indian filter coffee ritual. Step-by-step guidance on decoction ratios, traditional brass filter percolation, and the art of the dabarah froth.",
+    "Learn how to prepare authentic South Indian filter coffee: coffee-to-water ratio, slow brass filter decoction, milk frothing, and recommended KAVERO roasts.",
 };
 
 export default function BrewGuidePage() {
@@ -17,171 +18,165 @@ export default function BrewGuidePage() {
       num: "01",
       title: "Measure & Bed the Coffee",
       instruction:
-        "Add 2.5 rounded tablespoons (approx. 20–22 g) of fresh KAVERO Original Filter Coffee or Bold Roast into the upper chamber of your brass filter. Place the umbrella pressing disc gently on top of the coffee bed — do not press excessively hard, simply level the grinds.",
-      tip: "Use an 80:20 or 70:30 coffee-chicory blend for that iconic viscous mouthfeel and caramel-sweet aroma.",
+        "Add 2.5 rounded tablespoons (20–22 g) of freshly ground KAVERO Original Filter Coffee or Bold Roast into the upper chamber of a traditional brass filter. Place the pressing disc gently on top—level the bed without packing it tightly.",
+      tip: "An 80:20 or 70:30 coffee-chicory blend creates the classic viscous decoction body.",
     },
     {
       num: "02",
-      title: "The Water & Saturation Pour",
+      title: "The Water Saturation Pour",
       instruction:
-        "Bring 100–120 ml of fresh mountain or filtered water to a rolling boil, then remove from heat for 30 seconds to reach 93–95°C. Slowly pour the boiling water in gentle concentric circles over the umbrella disc until filled to the brim. Place the brass lid on immediately to trap the volatile aromatic oils.",
-      tip: "Never pour boiling water directly onto dry grinds without the disc; it causes channels and uneven extraction.",
+        "Bring 100–120 ml of fresh filtered water to a boil, rest 30 seconds (93–95°C), and pour slowly in concentric circles over the pressing disc. Close the lid immediately to seal in volatile coffee aromatics.",
+      tip: "Always pour over the umbrella disc to prevent channeling through the coffee grounds.",
     },
     {
       num: "03",
-      title: "The 12-Minute Slow Decoction",
+      title: "12-Minute Slow Decoction",
       instruction:
-        "Allow gravity to work. Over the next 10 to 15 minutes, hot water slowly percolates through the compressed coffee bed, dripping drop by drop into the lower container. The resulting liquid — known as the 'first decoction' ('Modal Kashaayam') — is thick, dark as obsidian, and rich in natural emulsified crema.",
-      tip: "If percolation takes longer than 20 minutes, your grind is too fine; if it rushes through in under 5 minutes, grind finer.",
+        "Allow gravity to extract the coffee drop by drop over 10–15 minutes into the lower chamber. This thick, obsidian-dark first decoction holds the richest caramel sweetness and natural crema.",
+      tip: "Avoid boiling the decoction directly on a stove; gentle hot milk warms it without scorching.",
     },
     {
       num: "04",
-      title: "The Milk & Aerating Froth ('Attu')",
+      title: "Milk Preparation & Aerating Froth (Attu)",
       instruction:
-        "Heat full-fat whole milk until steaming and lightly frothy (do not scorch). Pour 30–40 ml of your fresh first decoction into the classic brass dabarah, add raw jaggery or sugar to taste, and pour in 70–80 ml of hot milk. Now perform the signature 'Attu' motion: pour the coffee back and forth between the tumbler and dabarah from heights of 1 to 2 feet in broad fluid arcs.",
-      tip: "The aeration creates silky microscopic froth, dissolves sugars evenly, and cools the brew to the ideal sipping temperature of 65°C.",
+        "Simmer fresh whole milk until steaming and silky. Combine 35 ml first decoction with 70–80 ml hot milk and jaggery or sugar in a brass tumbler and dabarah. Pour smoothly back and forth in long arcs to build micro-froth.",
+      tip: "Aeration cools the coffee to an ideal sipping temperature around 65°C while lifting its aroma.",
     },
   ];
 
+  const recommended = POPULAR_PRODUCTS.slice(0, 3);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#140D09] text-cream">
+    <div className="min-h-screen flex flex-col bg-[#1E120B] text-[#F2E8D7]">
       <AnnouncementBar />
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 w-full">
-        {/* Editorial Guide Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-          <span className="font-script text-copper-light text-3xl sm:text-4xl tracking-wide select-none">
-            Centuries of Heritage
+      <main className="flex-1 kavero-page-enter kavero-container py-12 sm:py-16">
+        <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
+          <span className="font-script text-[#C28B5E] text-3xl sm:text-4xl block leading-none select-none">
+            Centuries of Craft
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-cream-light font-normal tracking-tight leading-tight">
-            The Filter Coffee Ritual
+          <h1 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl text-[#F2E8D7]">
+            The South Indian <em className="italic font-normal text-[#C28B5E]">Brew Guide</em>
           </h1>
-          <p className="text-sm sm:text-base text-cream-secondary/90 font-light leading-relaxed">
-            In Karnataka and across South India, morning coffee is not a hasty transaction — it is a fragrant, measured meditation.
-            Here is how to brew the quintessential tumbler of filter coffee in your own home.
+          <p className="text-sm sm:text-[15px] text-[#C7B2A1] font-light leading-relaxed">
+            Master the coffee-to-water ratio, slow brass filter decoction, and creamy milk aeration
+            behind Karnataka&apos;s iconic morning cup.
           </p>
         </div>
 
-        {/* Hero Brass Tumbler Visual Banner */}
-        <div className="relative w-full aspect-[21/9] max-h-[420px] rounded-2xl lg:rounded-3xl overflow-hidden border border-[#4A3022] bg-[#1E120B] mb-16 shadow-luxury group select-none">
+        {/* Hero Brass Tumbler Feature */}
+        <div className="relative w-full aspect-[21/9] min-h-[240px] max-h-[420px] rounded-2xl overflow-hidden border border-[#4A3022] bg-[#150C07] mb-12 shadow-luxury select-none">
           <Image
             src="/images/hero-coffee-tumbler.png"
-            alt="Traditional South Indian Brass Tumbler with Frothy Decoction"
+            alt="Traditional South Indian Brass Filter Coffee Tumbler and Dabarah"
             fill
             priority
+            sizes="100vw"
             draggable={false}
-            className="object-contain p-8 filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] kavero-nondraggable-image"
+            className="object-cover object-center kavero-nondraggable-image"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#140D09]/80 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1E120B]/90 via-[#1E120B]/30 to-transparent" />
+          <div className="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-xs uppercase font-mono tracking-widest text-copper-light font-semibold block">
-                The Sacred Instrument
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#C28B5E] font-semibold block">
+                Golden Decoction Ratio
               </span>
-              <h2 className="font-serif text-xl sm:text-2xl text-cream-light font-medium">
-                Traditional Brass Filter & Dabarah
+              <h2 className="font-display text-2xl sm:text-3xl text-[#FAF4E8]">
+                20 g Coffee · 100 ml Water · 1:2 Decoction to Milk
               </h2>
             </div>
             <Link
               href="/shop/original-filter-coffee"
-              className="bg-copper hover:bg-copper-hover active:scale-95 text-[#FFF7EA] text-xs font-semibold px-5 py-2.5 rounded-xl transition-all shadow-copper flex items-center gap-1.5 shrink-0"
+              className="bg-[#A96C40] hover:bg-[#BA7D50] text-[#FAF4E8] text-xs font-semibold uppercase tracking-[0.12em] px-5 py-2.5 rounded-lg inline-flex items-center gap-2 shrink-0"
             >
-              <span>Get Original Filter Blend</span>
+              <span>Shop Original Filter</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* The 4 Ritual Steps */}
-        <div className="space-y-8 max-w-4xl mx-auto mb-20">
-          <div className="text-center mb-8">
-            <span className="text-xs uppercase font-mono tracking-widest text-copper-light font-semibold block">
-              Step-by-Step Method
+        {/* Ratio Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
+          {[
+            { label: "Coffee Dose", val: "20 g", note: "2.5 rounded tbsp fine filter grind" },
+            { label: "Water Temperature", val: "95°C", note: "100 ml boiled water rested 30 sec" },
+            { label: "Decoction : Milk", val: "1 : 2", note: "35 ml first decoction to 75 ml hot milk" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl bg-[#24160E] border border-[#4A3022] p-5 text-center space-y-1"
+            >
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[#C28B5E] font-semibold block">
+                {stat.label}
+              </span>
+              <p className="font-display text-3xl text-[#F2E8D7]">{stat.val}</p>
+              <p className="text-xs text-[#C7B2A1] font-light">{stat.note}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* 4 Steps */}
+        <div className="max-w-4xl mx-auto space-y-5 mb-16">
+          {steps.map((st) => (
+            <article
+              key={st.num}
+              className="rounded-2xl bg-[#24160E] border border-[#4A3022] p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#2A1A12] border border-[#A96C40]/60 flex items-center justify-center font-display text-2xl text-[#C28B5E] shrink-0">
+                {st.num}
+              </div>
+              <div className="space-y-2.5 flex-1">
+                <h2 className="font-display text-2xl sm:text-3xl text-[#F2E8D7]">{st.title}</h2>
+                <p className="text-sm text-[#C7B2A1] font-light leading-relaxed">{st.instruction}</p>
+                <div className="p-3 rounded-lg bg-[#1E120B] border border-[#4A3022]/70 text-xs text-[#E6D9C3] flex items-start gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#C28B5E] shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-[#C28B5E]">Tip:</strong> {st.tip}
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Recommended Coffees Linked Directly */}
+        <section className="pt-12 border-t border-[#4A3022]/70">
+          <div className="text-center space-y-2 mb-10">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#C28B5E] font-semibold block">
+              Recommended For This Brew
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-cream-light font-normal">
-              Four Steps to the Perfect Decoction
+            <h2 className="font-display text-3xl sm:text-4xl text-[#F2E8D7]">
+              Choose Your KAVERO Roast
             </h2>
           </div>
 
-          <div className="space-y-6">
-            {steps.map((st) => (
-              <div
-                key={st.num}
-                className="bg-[#1F120B] border border-[#3E2619] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start gap-6 shadow-luxury hover:border-copper/60 transition-colors"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {recommended.map((p) => (
+              <Link
+                key={p.id}
+                href={`/shop/${p.slug}`}
+                className="group rounded-xl bg-[#2A1A12] border border-[#4A3022] hover:border-[#C28B5E] p-4 flex items-center gap-4 transition-colors"
               >
-                <div className="w-14 h-14 rounded-2xl bg-[#271810] border border-copper/50 flex items-center justify-center font-serif text-2xl font-bold text-copper-light shrink-0">
-                  {st.num}
+                <div className="relative w-20 aspect-[3/4] rounded-lg bg-[#E5D7C5] overflow-hidden shrink-0">
+                  <Image src={p.image} alt={p.alt} fill sizes="80px" className="object-cover" />
                 </div>
-
-                <div className="space-y-2.5 flex-1">
-                  <h3 className="font-serif text-xl text-cream-light font-medium">
-                    {st.title}
+                <div className="space-y-1 min-w-0">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#C28B5E] block">
+                    {p.roastLevel} Roast
+                  </span>
+                  <h3 className="font-display text-xl text-[#F2E8D7] group-hover:text-[#C28B5E] transition-colors truncate">
+                    {p.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-cream-secondary/90 leading-relaxed font-light">
-                    {st.instruction}
-                  </p>
-                  <div className="p-3 bg-[#160D08] rounded-xl border border-[#3E2619]/60 text-xs text-copper-light/95 flex items-start gap-2">
-                    <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                    <span><strong>Pro Tip:</strong> {st.tip}</span>
-                  </div>
+                  <p className="text-xs text-[#C7B2A1] font-light line-clamp-2">{p.recommendedBrew}</p>
+                  <span className="text-xs font-semibold text-[#F2E8D7] block pt-1">
+                    ₹{p.price} · View →
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
-        </div>
-
-        {/* Brewing Ratios Quick Reference */}
-        <div className="bg-[#24160E] border border-[#4A3022] rounded-2xl p-8 max-w-4xl mx-auto mb-16 shadow-luxury">
-          <h3 className="font-serif text-xl text-cream-light font-medium mb-6 text-center">
-            The Golden Decoction Formula
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            <div className="p-4 rounded-xl bg-[#1A1009] border border-[#3E2619]">
-              <span className="text-xs uppercase font-mono tracking-wider text-copper-light block mb-1">
-                Coffee Dose
-              </span>
-              <span className="font-serif text-2xl text-cream-light font-bold">20 g</span>
-              <span className="text-[11px] text-cream-secondary/70 block mt-1">2.5 rounded tbsp powder</span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#1A1009] border border-[#3E2619]">
-              <span className="text-xs uppercase font-mono tracking-wider text-copper-light block mb-1">
-                Water Volume
-              </span>
-              <span className="font-serif text-2xl text-cream-light font-bold">100 ml</span>
-              <span className="text-[11px] text-cream-secondary/70 block mt-1">Freshly boiled at 95°C</span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#1A1009] border border-[#3E2619]">
-              <span className="text-xs uppercase font-mono tracking-wider text-copper-light block mb-1">
-                Decoction to Milk
-              </span>
-              <span className="font-serif text-2xl text-cream-light font-bold">1 : 2 Ratio</span>
-              <span className="text-[11px] text-cream-secondary/70 block mt-1">1 part coffee to 2 parts hot whole milk</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Shop CTA */}
-        <div className="text-center space-y-4 pt-4">
-          <h3 className="font-serif text-2xl text-cream-light font-normal">
-            Ready to Begin Your Ritual?
-          </h3>
-          <p className="text-xs sm:text-sm text-cream-secondary/80 font-light max-w-md mx-auto">
-            Order our freshly drum-roasted KAVERO Original Filter Coffee crafted specifically for this authentic brewing technique.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-2 bg-copper hover:bg-copper-hover text-[#FFF7EA] text-sm font-semibold px-7 py-3.5 rounded-xl shadow-copper transition-all"
-            >
-              <span>Explore KAVERO Filter Coffees</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
+        </section>
       </main>
 
       <Footer />

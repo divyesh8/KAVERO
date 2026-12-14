@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
                   required
                   value={inputPass}
                   onChange={(e) => setInputPass(e.target.value)}
-                  placeholder="Enter administrator passcode (default: kavero2026)"
+                  placeholder="Enter administrator passcode"
                   className="w-full bg-[#160D08] border border-[#3E2619] rounded-xl px-3.5 py-2.5 text-cream-light font-mono text-xs focus:outline-none focus:border-copper"
                 />
               </div>

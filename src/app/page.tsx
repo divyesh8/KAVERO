@@ -1,9 +1,10 @@
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/home/Hero";
+import { PopularPicks } from "@/components/home/PopularPicks";
 import { BrandTrustStrip } from "@/components/home/BrandTrustStrip";
 import { AboutKavero } from "@/components/home/AboutKavero";
-import { PopularPicks } from "@/components/home/PopularPicks";
+import { CoffeeExperienceBanner } from "@/components/home/CoffeeExperienceBanner";
 import { KarnatakaOrigin } from "@/components/home/KarnatakaOrigin";
 import { CustomerStories } from "@/components/home/CustomerStories";
 import { Newsletter } from "@/components/home/Newsletter";
@@ -11,38 +12,39 @@ import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#140D09] text-cream">
-      {/* SECTION 01: Announcement Bar */}
+    <div className="min-h-screen flex flex-col bg-[#1E120B] text-[#F2E8D7]">
+      {/* Slim Forest Green Announcement Strip */}
       <AnnouncementBar />
 
-      {/* SECTION 02: Navigation Header */}
+      {/* Centered-Logo Retail Mega-Menu Header */}
       <Navbar />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        {/* SECTION 03: Main Hero */}
+      <main className="flex-1 kavero-page-enter">
+        {/* Aligned Two-Column Dark Espresso Hero */}
         <Hero />
 
-        {/* SECTION 04: Brand Trust Strip */}
-        <BrandTrustStrip />
-
-        {/* SECTION 05: About KAVERO */}
-        <AboutKavero />
-
-        {/* SECTION 06: Popular Picks */}
+        {/* Immediate Shopping Discovery: Find Your Perfect Cup. */}
         <PopularPicks />
 
-        {/* SECTION 07: Karnataka Origin Banner */}
+        {/* Estate Heritage Pillars */}
+        <BrandTrustStrip />
+
+        {/* Warm Cream Contrast Editorial Story: More Than Just Coffee. */}
+        <AboutKavero />
+
+        {/* Customer Features Spotlight: Coffee Match Quiz & Brew Guide */}
+        <CoffeeExperienceBanner />
+
+        {/* Atmospheric Origin Film & Portaled Gallery: The Karnataka Advantage */}
         <KarnatakaOrigin />
 
-        {/* SECTION 08: Customer Stories */}
+        {/* Customer Testimonials */}
         <CustomerStories />
 
-        {/* SECTION 09: Newsletter Strip */}
+        {/* Estate Chronicles Newsletter */}
         <Newsletter />
       </main>
 
-      {/* SECTION 10: Footer */}
       <Footer />
     </div>
   );

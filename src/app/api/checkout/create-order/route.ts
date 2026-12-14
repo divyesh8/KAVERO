@@ -28,8 +28,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Your cart is empty." }, { status: 400 });
     }
 
-    // Determine actual payment mode
-    const selectedMethod = paymentMethod === "razorpay" && !process.env.RAZORPAY_KEY_ID ? "demo" : paymentMethod || "demo";
+    // Validate and determine actual supported payment mode
+    const allowedMethods = ["razorpay", "cod", "demo"] as const;
+    const requestedMethod = allowedMethods.includes(paymentMethod) ? paymentMethod : "demo";
+    const selectedMethod =
+      requestedMethod === "razorpay" && !process.env.RAZORPAY_KEY_ID ? "demo" : requestedMethod;
 
     const order = createOrderServerSide({
       customer,

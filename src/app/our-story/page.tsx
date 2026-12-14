@@ -1,169 +1,166 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollReveal } from "@/components/kavero-motion/ScrollReveal";
 
 export const metadata = {
-  title: "Our Story — Heritage, Agroforestry & Farmer Trade",
+  title: "Our Story — Heritage & Direct Farmer Trade",
   description:
-    "Discover KAVERO Coffee's story: shade-grown Karnataka estate cultivation, direct farmer partnership, and authentic South Indian filter coffee craftsmanship.",
+    "Discover KAVERO Coffee's story: shade-grown Karnataka estate cultivation, direct grower partnerships, and South Indian filter coffee craftsmanship.",
 };
 
 export default function OurStoryPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#140D09] text-cream">
+    <div className="min-h-screen flex flex-col bg-[#1E120B] text-[#F2E8D7]">
       <AnnouncementBar />
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 w-full">
-        {/* Editorial Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-          <span className="font-script text-copper-light text-3xl sm:text-4xl tracking-wide select-none">
+      <main className="flex-1 kavero-page-enter kavero-container py-12 sm:py-16">
+        <ScrollReveal immediate className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+          <span className="font-script text-[#C28B5E] text-3xl sm:text-4xl block leading-none select-none">
             From Our Estate. To Your Everyday.
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-cream-light font-normal tracking-tight leading-tight">
-            The Story of KAVERO
+          <h1 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl text-[#F2E8D7]">
+            The Story of <em className="italic font-normal text-[#C28B5E]">KAVERO</em>
           </h1>
-          <p className="text-sm sm:text-base text-cream-secondary/90 font-light leading-relaxed">
-            Born from an unwavering belief that India’s greatest coffees belong in every morning cup,
-            crafted by the hands of the growers who have tended Karnataka’s highlands for generations.
+          <p className="text-sm sm:text-base text-[#C7B2A1] font-light leading-relaxed">
+            Born from a conviction that India&apos;s finest shade-grown coffees belong in every
+            morning cup—crafted with the growers who have tended Karnataka&apos;s highlands for
+            generations.
           </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Feature Hero Split: Harvest & Philosophy */}
+        {/* Chapter I */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20">
-          <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#482E1F] bg-[#1E120B] shadow-luxury select-none">
-            <Image
-              src="/images/origin-harvest-highres.jpg"
-              alt="Selective hand harvesting of ripe coffee cherries in Chikmagalur"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 600px"
-              draggable={false}
-              className="object-cover kavero-nondraggable-image"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#140D09]/70 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-4 left-4 text-xs font-mono text-copper-light bg-[#140D09]/80 px-3 py-1 rounded-md border border-[#3E2619]">
-              Selective Hand Harvest • Western Ghats
-            </span>
+          <div className="lg:col-span-6">
+            <ScrollReveal variant="photo">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#4A3022] bg-[#24160E] shadow-luxury select-none">
+                <Image
+                  src="/images/origin-harvest-highres.jpg"
+                  alt="Selective hand harvesting of ripe red coffee cherries in Chikmagalur"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 620px"
+                  draggable={false}
+                  className="object-cover kavero-nondraggable-image"
+                />
+                <span className="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.16em] text-[#C28B5E] bg-[#1E120B]/90 px-3 py-1 rounded border border-[#4A3022]">
+                  Western Ghats · Selective Hand Harvest
+                </span>
+              </div>
+            </ScrollReveal>
           </div>
 
-          <div className="lg:col-span-6 space-y-5">
-            <span className="text-xs uppercase font-mono tracking-widest text-copper-light font-semibold block">
-              Chapter I: The Cradle of Indian Coffee
+          <div className="lg:col-span-6 space-y-4">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#C28B5E] font-semibold block">
+              Chapter I · Cradle of Indian Coffee
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-cream-light font-normal leading-snug">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#F2E8D7]">
               Centuries of Soil, Mist, and Mountain Rainforest
             </h2>
-            <p className="text-xs sm:text-sm text-cream-secondary/90 leading-relaxed font-light">
-              In the 17th century, the venerated saint Baba Budan returned from the Arabian port of Mocha with seven raw coffee beans strapped securely to his chest, planting them in the Chandragiri hills of Chikmagalur. That daring act ignited India’s proud coffee legacy.
+            <p className="text-sm text-[#C7B2A1] leading-relaxed font-light">
+              In the 17th century, Baba Budan brought seven coffee beans to the Chandragiri hills of
+              Chikmagalur, igniting India&apos;s storied coffee heritage. KAVERO honors that unbroken
+              lineage.
             </p>
-            <p className="text-xs sm:text-sm text-cream-secondary/90 leading-relaxed font-light">
-              Today, KAVERO continues this unbroken lineage. Our coffees are nurtured under natural shade canopies formed by silver oak, wild rosewood, and sprawling cardamom shrubs. High altitude, rich red loamy volcanic soil, and seasonal monsoon rains create beans with peerless density, honeyed sweetness, and low bitterness.
+            <p className="text-sm text-[#C7B2A1] leading-relaxed font-light">
+              Our coffee thrives beneath natural canopies of silver oak, rosewood, and cardamom at
+              3,600–4,600 feet—yielding dense, aromatic cherries with natural honeyed sweetness and
+              low bitterness.
             </p>
           </div>
         </div>
 
-        {/* Feature 2: The Direct Farmer Model */}
-        <div className="bg-[#1F120B] border border-[#3E2619] rounded-2xl lg:rounded-3xl p-8 sm:p-12 mb-20 shadow-luxury">
-          <div className="max-w-3xl mx-auto text-center space-y-4 mb-10">
-            <div className="w-12 h-12 rounded-full bg-copper/15 border border-copper/30 flex items-center justify-center text-copper-light mx-auto">
-              <Users className="w-6 h-6 stroke-[1.5]" />
-            </div>
-            <span className="text-xs uppercase font-mono tracking-widest text-copper-light font-semibold block">
-              Chapter II: Ethical Direct Trade
+        {/* Chapter II: Direct Farmer Pillars */}
+        <section className="rounded-2xl bg-[#24160E] border border-[#4A3022] p-8 sm:p-12 mb-20">
+          <div className="max-w-2xl mx-auto text-center space-y-3 mb-10">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#C28B5E] font-semibold block">
+              Chapter II · Ethical Direct Trade
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-cream-light font-normal">
-              Farmer-Owned & Community Sustained
+            <h2 className="font-display text-3xl sm:text-4xl text-[#F2E8D7]">
+              Farmer-Owned &amp; Community Sustained
             </h2>
-            <p className="text-xs sm:text-sm text-cream-secondary/90 font-light leading-relaxed">
-              Industrial commercial coffee often passes through four to six intermediaries before reaching your cup, leaving smallholder farmers with a fraction of the value.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="p-6 rounded-2xl bg-[#170E08] border border-[#3E2619]">
-              <span className="text-copper-light font-serif text-2xl font-bold block mb-2">01</span>
-              <h3 className="font-serif text-base text-cream-light font-medium mb-1.5">Direct Farm Procurement</h3>
-              <p className="text-xs text-cream-secondary/80 font-light leading-relaxed">
-                We purchase directly from certified family-owned estate lots in Chikmagalur and Coorg, cutting out broker markups.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#170E08] border border-[#3E2619]">
-              <span className="text-copper-light font-serif text-2xl font-bold block mb-2">02</span>
-              <h3 className="font-serif text-base text-cream-light font-medium mb-1.5">Living Wage Premiums</h3>
-              <p className="text-xs text-cream-secondary/80 font-light leading-relaxed">
-                Grower partners receive guaranteed minimum prices 20–35% above commodity market rates to reinvest in regenerative agriculture.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#170E08] border border-[#3E2619]">
-              <span className="text-copper-light font-serif text-2xl font-bold block mb-2">03</span>
-              <h3 className="font-serif text-base text-cream-light font-medium mb-1.5">Origin Drum Roasting</h3>
-              <p className="text-xs text-cream-secondary/80 font-light leading-relaxed">
-                Beans are roasted and packed at our roastery near the estates, locking in freshness before transit across India.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                num: "01",
+                title: "Direct Estate Sourcing",
+                body: "We buy directly from family-owned estate lots in Chikmagalur and Coorg, removing commodity broker markups.",
+              },
+              {
+                num: "02",
+                title: "Fair Grower Premiums",
+                body: "Partner farmers receive transparent premiums reinvested into shade conservation and regenerative soil care.",
+              },
+              {
+                num: "03",
+                title: "Origin Drum Roasting",
+                body: "Beans are slow drum-roasted and aroma-sealed near the estates so peak freshness reaches your kitchen.",
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="p-6 rounded-xl bg-[#2A1A12] border border-[#4A3022] space-y-2"
+              >
+                <span className="font-display text-3xl text-[#C28B5E] block">{item.num}</span>
+                <h3 className="font-display text-2xl text-[#F2E8D7]">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-[#C7B2A1] font-light leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Feature 3: The Authentic Filter Coffee Soul */}
+        {/* Chapter III */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-16">
-          <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
-            <span className="text-xs uppercase font-mono tracking-widest text-copper-light font-semibold block">
-              Chapter III: The Decoction Soul
+          <div className="lg:col-span-6 space-y-4 order-2 lg:order-1">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#C28B5E] font-semibold block">
+              Chapter III · The Decoction Soul
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-cream-light font-normal leading-snug">
-              Preserving the Authentic Brass Tumbler Ritual
+            <h2 className="font-display text-3xl sm:text-4xl text-[#F2E8D7]">
+              Preserving the Brass Tumbler Ritual
             </h2>
-            <p className="text-xs sm:text-sm text-cream-secondary/90 leading-relaxed font-light">
-              While modern third-wave coffee often focuses solely on espresso or light pour-overs, we honor the profound depth of traditional South Indian Filter Coffee.
+            <p className="text-sm text-[#C7B2A1] leading-relaxed font-light">
+              Our roasters calibrate every batch for thick, aromatic first decoctions—whether you
+              prefer classic 80:20 Original Filter Coffee, smoky 70:30 Bold Roast, or 100% pure
+              Estate Blend Arabica.
             </p>
-            <p className="text-xs sm:text-sm text-cream-secondary/90 leading-relaxed font-light">
-              Our master roasters meticulously slow-roast high-grown plantation beans alongside artisanal French-style chicory root. The resulting blend is calibrated to yield a thick, syrupy first decoction that marries perfectly with whole milk and natural jaggery.
-            </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-4">
+              <Link
+                href="/shop"
+                className="bg-[#A96C40] hover:bg-[#BA7D50] text-[#FAF4E8] text-xs font-semibold uppercase tracking-[0.12em] px-6 py-3 rounded-lg inline-flex items-center gap-2 shadow-copper"
+              >
+                <span>Shop Coffees</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
               <Link
                 href="/brew-guide"
-                className="text-xs font-semibold text-copper-light hover:text-cream-light underline underline-offset-4 flex items-center gap-1.5"
+                className="border border-[#4A3022] hover:border-[#C28B5E] text-xs font-semibold uppercase tracking-[0.12em] text-[#F2E8D7] px-6 py-3 rounded-lg inline-flex items-center gap-2"
               >
-                <span>Read our step-by-step Filter Coffee Brew Guide</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Read Brew Guide</span>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#482E1F] bg-[#1E120B] shadow-luxury order-1 lg:order-2 select-none">
-            <Image
-              src="/images/about-kavero-estate.png"
-              alt="KAVERO filter coffee packaging on rustic wood with coffee cherries"
-              fill
-              sizes="(max-width: 1024px) 100vw, 600px"
-              draggable={false}
-              className="object-cover kavero-nondraggable-image"
-            />
-          </div>
-        </div>
-
-        {/* Final CTA Strip */}
-        <div className="text-center pt-8 border-t border-[#3E2619]/60 space-y-4">
-          <h3 className="font-serif text-2xl text-cream-light font-normal">
-            Taste the Heritage of Karnataka
-          </h3>
-          <p className="text-xs sm:text-sm text-cream-secondary/80 font-light max-w-md mx-auto">
-            Small-batch, drum-roasted fresh, delivered to your door anywhere in India.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-2 bg-copper hover:bg-copper-hover text-[#FFF7EA] text-sm font-semibold px-7 py-3.5 rounded-xl shadow-copper transition-all"
-            >
-              <span>Explore Our Coffee Collection</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <ScrollReveal variant="photo">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#4A3022] bg-[#24160E] shadow-luxury select-none">
+                <Image
+                  src="/images/about-kavero-estate.png"
+                  alt="KAVERO filter coffee pouch with coffee beans and cherries against Karnataka misty hills"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 620px"
+                  draggable={false}
+                  className="object-cover kavero-nondraggable-image"
+                />
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </main>

@@ -1,0 +1,11 @@
+{
+  "orders": [],
+  "subscribers": [],
+  "contactMessages": [],
+  "inventory": {
+    "original-filter-coffee": 139,
+    "estate-blend": 95,
+    "bold-roast": 78,
+    "kavero-gift-pack": 45
+  }
+}

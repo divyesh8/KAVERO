@@ -1,129 +1,105 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
-import { SectionReveal } from "@/components/kavero-motion/SectionReveal";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { CUSTOMER_REVIEWS } from "@/data/reviews";
 import { ReviewAvatar } from "@/components/ui/ReviewAvatar";
+import { ScrollReveal } from "@/components/kavero-motion/ScrollReveal";
 
+/**
+ * Customer Testimonials — Preserves existing customer feedback cleanly without fabricating
+ * unverified purchase badges or synthetic review counts.
+ */
 export function CustomerStories() {
-  const [startIndex, setStartIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const prev = () => {
-    setStartIndex((prev) => (prev > 0 ? prev - 1 : CUSTOMER_REVIEWS.length - 1));
+    setActiveIndex((cur) => (cur > 0 ? cur - 1 : CUSTOMER_REVIEWS.length - 1));
   };
 
   const next = () => {
-    setStartIndex((prev) => (prev < CUSTOMER_REVIEWS.length - 1 ? prev + 1 : 0));
+    setActiveIndex((cur) => (cur < CUSTOMER_REVIEWS.length - 1 ? cur + 1 : 0));
   };
 
   return (
-    <SectionReveal>
-      <section id="reviews" className="relative w-full bg-[#1A1009] py-14 sm:py-20 border-t border-[#3D271B]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Heading */}
-          <div className="flex flex-col items-center text-center mb-10 sm:mb-12 space-y-2">
-            <span className="font-script text-copper-light text-2xl sm:text-3xl tracking-wide select-none">
+    <section
+      id="reviews"
+      aria-labelledby="reviews-heading"
+      className="w-full bg-[#24160E] text-[#F2E8D7] border-t border-[#4A3022]/55 kavero-section"
+    >
+      <div className="kavero-container">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div className="space-y-2">
+            <span className="font-script text-[#C28B5E] text-3xl sm:text-4xl block leading-none select-none">
               Tasting Impressions
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-cream-light font-normal tracking-tight">
-              Loved by Coffee Enthusiasts
+            <h2
+              id="reviews-heading"
+              className="font-display font-medium text-4xl sm:text-5xl text-[#F2E8D7] leading-[1.06]"
+            >
+              Loved by Coffee <em className="italic font-normal text-[#C28B5E]">Enthusiasts.</em>
             </h2>
-            <p className="text-xs sm:text-sm text-cream-secondary/80 max-w-md font-light">
-              Authentic feedback from daily filter coffee drinkers across South India and beyond.
+            <p className="text-sm text-[#C7B2A1] font-light max-w-md">
+              Feedback shared by filter coffee drinkers across Karnataka and South India.
             </p>
           </div>
 
-          {/* Testimonial Cards Carousel Wrapper */}
-          <div className="relative">
-            {/* Desktop Navigation Arrows */}
-            <div className="hidden lg:flex justify-end gap-2 mb-4">
-              <button
-                onClick={prev}
-                type="button"
-                aria-label="Previous review"
-                className="w-9 h-9 rounded-full border border-[#4A3022] bg-[#24160E] text-cream-light flex items-center justify-center hover:border-copper hover:text-copper transition-all shadow-lg active:scale-95 cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={prev}
+              type="button"
+              aria-label="Previous testimonial"
+              className="w-10 h-10 rounded-lg border border-[#4A3022] bg-[#2A1A12] text-[#F2E8D7] hover:border-[#C28B5E] hover:text-[#C28B5E] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="text-xs text-[#C7B2A1] min-w-[44px] text-center">
+              0{activeIndex + 1} / 0{CUSTOMER_REVIEWS.length}
+            </span>
+            <button
+              onClick={next}
+              type="button"
+              aria-label="Next testimonial"
+              className="w-10 h-10 rounded-lg border border-[#4A3022] bg-[#2A1A12] text-[#F2E8D7] hover:border-[#C28B5E] hover:text-[#C28B5E] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </ScrollReveal>
 
-              <button
-                onClick={next}
-                type="button"
-                aria-label="Next review"
-                className="w-9 h-9 rounded-full border border-[#4A3022] bg-[#24160E] text-cream-light flex items-center justify-center hover:border-copper hover:text-copper transition-all shadow-lg active:scale-95 cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* 3 Cards Responsive Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 w-full items-stretch">
-              {CUSTOMER_REVIEWS.map((review, idx) => (
-                <div
-                  key={review.id}
-                  className={`bg-[#24160E] border border-[#3E2619] rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full transition-all duration-300 hover:border-copper/70 hover:shadow-luxury group ${
-                    idx === startIndex ? "ring-1 ring-copper/50" : ""
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {CUSTOMER_REVIEWS.map((review, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <ScrollReveal key={review.id} delayMs={idx * 75} className="h-full">
+                <article
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-full rounded-2xl bg-[#2A1A12] border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? "border-[#C28B5E] shadow-warm"
+                      : "border-[#4A3022]/80 hover:border-[#A96C40]"
                   }`}
                 >
-                  <div className="flex flex-col">
-                    {/* Copper Quote Mark & Star Ratings */}
-                    <div className="flex items-center justify-between mb-3.5 text-copper-light">
-                      <Quote className="w-5 h-5 sm:w-6 sm:h-6 rotate-180 text-copper-light/80" />
-                      <div className="flex items-center gap-1 text-[#D49354]" aria-label={`${review.rating} out of 5 stars`}>
-                        {[...Array(review.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Review Quote Body */}
-                    <p className="text-xs sm:text-sm text-cream-light/90 leading-relaxed font-light mb-6 italic">
+                  <div>
+                    <Quote className="w-6 h-6 text-[#C28B5E]/70 mb-4 rotate-180" />
+                    <blockquote className="font-display italic text-xl sm:text-[22px] leading-[1.5] text-[#F2E8D7] mb-7">
                       &ldquo;{review.quote}&rdquo;
-                    </p>
+                    </blockquote>
                   </div>
 
-                  {/* Unified Author Details with Premium Initial Avatar */}
-                  <div className="flex items-center gap-3.5 pt-4 border-t border-[#3D271B]/60 mt-auto">
+                  <div className="flex items-center gap-3.5 pt-4 border-t border-[#4A3022]/60 mt-auto">
                     <ReviewAvatar name={review.author} size="md" />
-                    <div className="flex flex-col justify-center min-w-0">
-                      <span className="font-serif text-sm sm:text-base font-medium text-cream-light leading-snug tracking-wide group-hover:text-copper-light transition-colors truncate">
-                        {review.author}
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-[#C7B2A1]/85 font-light mt-0.5 tracking-normal">
-                        {review.location} • Coffee Enthusiast
-                      </span>
+                    <div className="min-w-0">
+                      <p className="font-medium text-sm text-[#F2E8D7] truncate">{review.author}</p>
+                      <p className="text-xs text-[#C7B2A1] font-light">{review.location}</p>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mobile / Tablet Carousel Controls */}
-            <div className="flex lg:hidden justify-center items-center gap-4 mt-6">
-              <button
-                onClick={prev}
-                type="button"
-                aria-label="Previous review"
-                className="w-9 h-9 rounded-full border border-[#4A3022] bg-[#24160E] text-cream-light flex items-center justify-center hover:border-copper hover:text-copper transition-all"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="text-xs text-cream-secondary font-mono">
-                {startIndex + 1} / {CUSTOMER_REVIEWS.length}
-              </span>
-              <button
-                onClick={next}
-                type="button"
-                aria-label="Next review"
-                className="w-9 h-9 rounded-full border border-[#4A3022] bg-[#24160E] text-cream-light flex items-center justify-center hover:border-copper hover:text-copper transition-all"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
-      </section>
-    </SectionReveal>
+      </div>
+    </section>
   );
 }

@@ -8,6 +8,9 @@ interface KaveroLogoProps {
   priority?: boolean;
 }
 
+/**
+ * Original KAVERO brand wordmark with botanical three-bean coffee emblem.
+ */
 export function KaveroLogo({
   className = "",
   size = "md",
@@ -15,33 +18,31 @@ export function KaveroLogo({
   priority = false,
 }: KaveroLogoProps) {
   const sizeMap = {
-    sm: { width: 90, height: 40 },
-    md: { width: 112, height: 50 },
-    lg: { width: 150, height: 67 },
-  };
-
-  const { width, height } = sizeMap[size];
+    sm: { width: 88, height: 39, cls: "h-7 sm:h-9 w-auto" },
+    md: { width: 108, height: 48, cls: "h-7 sm:h-10 lg:h-11 w-auto" },
+    lg: { width: 136, height: 60, cls: "h-11 sm:h-14 w-auto" },
+  }[size];
 
   const content = (
-    <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
+    <span className={`inline-flex items-center justify-center select-none ${className}`}>
       <Image
         src="/images/kavero-logo-2x.png"
-        alt="KAVERO Coffee Logo"
-        width={width}
-        height={height}
+        alt="KAVERO Coffee"
+        width={sizeMap.width}
+        height={sizeMap.height}
         priority={priority}
         draggable={false}
-        className="h-auto w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] kavero-nondraggable-image"
+        className={`${sizeMap.cls} object-contain kavero-nondraggable-image`}
       />
-    </div>
+    </span>
   );
 
   if (href) {
     return (
       <Link
         href={href}
-        draggable={false}
-        className="inline-block transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/50 rounded select-none"
+        aria-label="KAVERO Coffee Home"
+        className="inline-flex items-center justify-center transition-opacity duration-200 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C28B5E] rounded-sm"
       >
         {content}
       </Link>

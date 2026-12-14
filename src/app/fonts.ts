@@ -1,14 +1,17 @@
-import { Playfair_Display, Inter, Alex_Brush } from "next/font/google";
+import { Cormorant_Garamond, Playfair_Display, Alex_Brush, DM_Sans } from "next/font/google";
 
-export const playfair = Playfair_Display({
+export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-export const inter = Inter({
+export const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -16,5 +19,11 @@ export const alexBrush = Alex_Brush({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-alex-brush",
+  display: "swap",
+});
+
+export const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
