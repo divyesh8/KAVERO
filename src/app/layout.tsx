@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { cormorant, playfair, alexBrush, dmSans } from "./fonts";
+import { cinzel, cormorant, playfair, alexBrush, dmSans } from "./fonts";
 import "./globals.css";
 import "@/styles/kavero-motion.css";
 import { CartProvider } from "@/context/CartContext";
@@ -60,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${playfair.variable} ${alexBrush.variable} ${dmSans.variable}`}
+      className={`${cinzel.variable} ${cormorant.variable} ${playfair.variable} ${alexBrush.variable} ${dmSans.variable}`}
     >
       <body className="min-h-screen bg-[#1E120B] text-[#F2E8D7] font-sans antialiased selection:bg-[#A96C40] selection:text-[#FAF4E8]">
         <CartProvider>

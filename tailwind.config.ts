@@ -46,6 +46,14 @@ const config: Config = {
         },
       },
       fontFamily: {
+        logo: [
+          "var(--font-cinzel)",
+          "var(--font-cormorant)",
+          "'Cinzel'",
+          "'Cormorant Garamond'",
+          "Georgia",
+          "serif",
+        ],
         display: ["var(--font-cormorant)", "'Cormorant Garamond'", "Georgia", "serif"],
         serif: ["var(--font-playfair)", "'Playfair Display'", "Georgia", "serif"],
         sans: ["var(--font-dm-sans)", "'DM Sans'", "system-ui", "sans-serif"],

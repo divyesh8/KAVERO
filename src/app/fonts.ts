@@ -1,4 +1,16 @@
-import { Cormorant_Garamond, Playfair_Display, Alex_Brush, DM_Sans } from "next/font/google";
+import {
+  Cinzel,
+  Cormorant_Garamond,
+  Playfair_Display,
+  Alex_Brush,
+  DM_Sans,
+} from "next/font/google";
+
+export const cinzel = Cinzel({
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
 
 export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],

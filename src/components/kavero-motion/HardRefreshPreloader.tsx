@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { KaveroLogo } from "@/components/ui/KaveroLogo";
 import { CoffeeBeanRain } from "./CoffeeBeanRain";
 import { KAVERO_MOTION } from "@/lib/kavero-motion-config";
 
@@ -95,18 +95,7 @@ export function HardRefreshPreloader() {
     >
       <CoffeeBeanRain durationMs={3200} />
       <div ref={logo} className="kavero-preloader-logo relative z-10 flex flex-col items-center gap-4 text-center px-4">
-        <div className="relative w-48 sm:w-60 h-16 sm:h-20 flex items-center justify-center select-none">
-          <Image
-            src="/images/kavero-logo-cream-4x.png"
-            alt="KAVERO Coffee"
-            fill
-            sizes="240px"
-            priority
-            draggable={false}
-            onDragStart={(e) => e.preventDefault()}
-            className="object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.8)] kavero-nondraggable-image"
-          />
-        </div>
+        <KaveroLogo size="lg" href="" />
         <span className="font-serif tracking-[0.25em] text-[11px] sm:text-xs text-[#C7B2A1] uppercase font-light">
           From Our Estate. To Your Everyday.
         </span>
