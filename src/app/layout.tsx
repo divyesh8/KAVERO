@@ -37,9 +37,9 @@ export const metadata: Metadata = {
       "Authentic South Indian filter coffee rooted in Karnataka's coffee-growing heritage. Estate-grown, farmer-owned, slow drum-roasted.",
     images: [
       {
-        url: "/images/hero-coffee-tumbler.png",
-        width: 1200,
-        height: 700,
+        url: "/images/hero-coffee-tumbler.jpg",
+        width: 1024,
+        height: 562,
         alt: "KAVERO Authentic South Indian Filter Coffee in Traditional Brass Tumbler",
       },
     ],

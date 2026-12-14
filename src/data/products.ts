@@ -164,7 +164,7 @@ export const POPULAR_PRODUCTS: Product[] = [
     gallery: [
       "/images/kavero-bold-roast.jpg",
       "/images/kavero-follow-the-pour.jpg",
-      "/images/hero-coffee-tumbler.png",
+      "/images/hero-coffee-tumbler.jpg",
     ],
     alt: "KAVERO Bold Roast dark espresso coffee pouch",
     category: "ground",

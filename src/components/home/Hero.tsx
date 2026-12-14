@@ -103,25 +103,22 @@ export function Hero() {
 
           {/* RIGHT COLUMN: Dominant Authentic KAVERO Brass Tumbler & Dabarah Photography */}
           <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
-            <div className="relative w-full max-w-[640px] aspect-[527/310] rounded-2xl overflow-hidden border border-[#4A3022]/60 bg-[#150C07] shadow-luxury select-none">
+            <div className="relative w-full max-w-[650px] aspect-[1024/562] rounded-xl overflow-hidden bg-[#150C07] shadow-luxury select-none">
               <Image
-                src="/images/hero-coffee-tumbler.png"
+                src="/images/hero-coffee-tumbler.jpg"
                 alt="Traditional KAVERO South Indian brass filter coffee tumbler and dabarah with creamy froth, rising steam, roasted beans, and Karnataka coffee cherries"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 640px"
+                quality={95}
+                sizes="(max-width: 1024px) 100vw, 650px"
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 className="object-cover object-center kavero-nondraggable-image"
               />
-              {/* Soft edge integration into deep espresso canvas */}
+              {/* Subtle outer-edge feather into deep espresso background */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1E120B]/45 via-transparent to-[#1E120B]/20"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#C28B5E]/15 rounded-2xl"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_64%,rgba(30,18,11,0.52)_100%)]"
               />
             </div>
           </div>

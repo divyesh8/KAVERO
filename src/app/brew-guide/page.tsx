@@ -68,7 +68,7 @@ export default function BrewGuidePage() {
         {/* Hero Brass Tumbler Feature */}
         <div className="relative w-full aspect-[21/9] min-h-[240px] max-h-[420px] rounded-2xl overflow-hidden border border-[#4A3022] bg-[#150C07] mb-12 shadow-luxury select-none">
           <Image
-            src="/images/hero-coffee-tumbler.png"
+            src="/images/hero-coffee-tumbler.jpg"
             alt="Traditional South Indian Brass Filter Coffee Tumbler and Dabarah"
             fill
             priority
